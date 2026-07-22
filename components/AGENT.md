@@ -24,7 +24,6 @@ components/
     ├── Button.tsx
     ├── Button.test.tsx
     ├── Button.types.ts (optional)
-    └── index.ts
 ```
 
 ## Component Rules
@@ -51,6 +50,8 @@ components/
 * Ensure components are keyboard accessible.
 
 ## Testing
+
+Use jest framework
 
 Every reusable component **must** include a test file.
 
