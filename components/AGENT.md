@@ -1,80 +1,77 @@
-# AGENTS.md
-
 ## Objective
 
-Write clean, readable, and maintainable code. Prioritize simplicity and consistency over clever or complex implementations.
+Create reusable, readable, and maintainable React components.
 
-## General Guidelines
+## Guidelines
 
-* Write code that is easy to understand.
-* Keep functions and components small and focused on a single responsibility.
-* Avoid unnecessary complexity.
-* Reuse existing components and utilities whenever possible.
-* Do not duplicate code.
-* Follow the existing project structure and coding patterns.
-* Do not introduce new dependencies unless required.
+* Each component should have a single responsibility.
+* Keep components small and easy to understand.
+* Prefer composition over large, complex components.
+* Reuse existing components instead of creating duplicates.
+* Keep business logic outside UI components whenever possible.
+* Use meaningful and descriptive names for components, props, and variables.
+* Avoid using `any`; define proper TypeScript interfaces for props.
+* Remove unused imports, variables, and code.
+* Keep components focused on presentation.
 
-## Components
+## Folder Structure
 
-* Create reusable components under the `components/` directory.
-* Use PascalCase for component names.
-* Keep UI components focused on presentation.
-* Move reusable logic into custom hooks or utility functions.
-
-Example:
+Each reusable component should have its own folder.
 
 ```text
 components/
-  Button/
-    Button.tsx
-    Button.test.tsx
-    index.ts
+└── Button/
+    ├── Button.tsx
+    ├── Button.test.tsx
+    ├── Button.types.ts (optional)
+    └── index.ts
 ```
 
-## TypeScript
+## Component Rules
 
-* Use strict TypeScript.
-* Avoid using `any`.
-* Define interfaces for component props.
-* Use meaningful variable and function names.
-
-## Validation
-
-* Store reusable validation functions and regular expressions in the `utils/` directory.
-* Do not duplicate validation logic across pages or components.
+* Export components as named exports.
+* Use PascalCase for component names.
+* Keep props minimal and well-defined.
+* Provide sensible default values for optional props.
+* Do not hardcode reusable values.
+* Extract repeated logic into custom hooks or utility functions.
+* Add comments only when explaining complex logic.
 
 ## Styling
 
-* Use module scss.
-* Keep styling consistent with the application's design system.
-* Avoid inline styles unless absolutely necessary.
+* Use module SCSS.
+* Keep class names organized and readable.
+* Reuse shared UI styles where possible.
+* Avoid inline styles.
 
-## Error Handling
+## Accessibility
 
-* Handle errors gracefully.
-* Validate user input before processing.
-* Display user-friendly error messages.
+* Use semantic HTML.
+* Add appropriate ARIA attributes when needed.
+* Ensure components are keyboard accessible.
 
 ## Testing
 
-Every reusable component should include a corresponding test file.
+Every reusable component **must** include a test file.
 
-Write tests for:
+Minimum required test cases:
 
-* Component rendering
-* User interactions
-* Input validation
-* Conditional rendering
-* Edge cases
+* Component renders successfully.
+* Required props render correctly.
+* Optional props behave correctly.
+* User interactions (click, input, etc.) work as expected.
+* Disabled/loading/error states render correctly.
+* Accessibility checks (labels, roles, ARIA attributes).
+* Edge cases for empty or invalid props.
 
-## Before Completing a Task
+## Before Completing
 
-Ensure that:
+Before marking the component as complete, ensure:
 
-* Code is readable and well-structured.
-* There are no unused imports or variables.
-* Components are reusable where appropriate.
+* Component is reusable.
+* Code is clean and easy to read.
+* No duplicated logic.
+* No unused imports or variables.
+* TypeScript has no errors.
 * Linting passes.
-* Type checking passes.
-* All tests pass.
-* Existing functionality is not broken.
+* All component tests pass.
