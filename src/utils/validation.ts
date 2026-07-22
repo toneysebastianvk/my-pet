@@ -1,4 +1,6 @@
-export const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+import { EMAIL_REGEX, PHONE_REGEX } from "./regex";
+
+export { EMAIL_REGEX, PHONE_REGEX } from "./regex";
 
 export const PASSWORD_MIN_LENGTH = 8;
 
@@ -19,6 +21,19 @@ export function validateEmail(value: string): string | null {
 
   if (!isValidEmail(trimmed)) {
     return "Enter a valid email address.";
+  }
+
+  return null;
+}
+
+export type NameFieldLabel = "First name" | "Last name";
+
+export function validateName(
+  value: string,
+  fieldLabel: NameFieldLabel,
+): string | null {
+  if (!value.trim()) {
+    return `${fieldLabel} is required.`;
   }
 
   return null;
@@ -77,9 +92,6 @@ export function validateAgeGroup(value: string): string | null {
 
   return null;
 }
-
-/** Allows optional leading +, spaces, dashes, and parentheses around digits. */
-export const PHONE_REGEX = /^\+?[\d\s()-]+$/;
 
 export const PHONE_MIN_DIGITS = 10;
 export const PHONE_MAX_DIGITS = 15;

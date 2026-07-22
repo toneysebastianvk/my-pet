@@ -1,8 +1,6 @@
 import {
   AGE_GROUPS,
-  EMAIL_REGEX,
   PASSWORD_MIN_LENGTH,
-  PHONE_REGEX,
   isValidAgeGroup,
   isValidEmail,
   isValidPassword,
@@ -10,19 +8,10 @@ import {
   validateAgeGroup,
   validateConfirmPassword,
   validateEmail,
+  validateName,
   validatePassword,
   validatePhone,
 } from "./validation";
-
-describe("EMAIL_REGEX", () => {
-  it("matches a standard email address", () => {
-    expect(EMAIL_REGEX.test("owner@example.com")).toBe(true);
-  });
-
-  it("rejects values without an @ domain", () => {
-    expect(EMAIL_REGEX.test("not-an-email")).toBe(false);
-  });
-});
 
 describe("isValidEmail", () => {
   it("returns true for a valid email", () => {
@@ -67,6 +56,20 @@ describe("validateEmail", () => {
 
   it("returns null when email is valid", () => {
     expect(validateEmail("owner@example.com")).toBeNull();
+  });
+});
+
+describe("validateName", () => {
+  it("returns an error when a first name is empty", () => {
+    expect(validateName("", "First name")).toBe("First name is required.");
+  });
+
+  it("returns an error when a last name is only whitespace", () => {
+    expect(validateName("   ", "Last name")).toBe("Last name is required.");
+  });
+
+  it("returns null for a valid name", () => {
+    expect(validateName("Taylor", "First name")).toBeNull();
   });
 });
 
@@ -138,16 +141,6 @@ describe("validateAgeGroup", () => {
 
   it("returns null when age group is valid", () => {
     expect(validateAgeGroup("35–44")).toBeNull();
-  });
-});
-
-describe("PHONE_REGEX", () => {
-  it("matches a phone number with formatting characters", () => {
-    expect(PHONE_REGEX.test("+1 (555) 123-4567")).toBe(true);
-  });
-
-  it("rejects values with letters", () => {
-    expect(PHONE_REGEX.test("555-CALL-ME")).toBe(false);
   });
 });
 

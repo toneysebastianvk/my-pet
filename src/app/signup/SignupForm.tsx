@@ -11,6 +11,7 @@ import {
   validateAgeGroup,
   validateConfirmPassword,
   validateEmail,
+  validateName,
   validatePassword,
   validatePhone,
 } from "@/utils/validation";
@@ -18,6 +19,8 @@ import {
 import styles from "./SignupForm.module.scss";
 
 interface SignupFormValues {
+  firstName: string;
+  lastName: string;
   email: string;
   password: string;
   confirmPassword: string;
@@ -26,6 +29,8 @@ interface SignupFormValues {
 }
 
 interface SignupFormErrors {
+  firstName?: string;
+  lastName?: string;
   email?: string;
   password?: string;
   confirmPassword?: string;
@@ -35,6 +40,8 @@ interface SignupFormErrors {
 
 export default function SignupForm() {
   const [values, setValues] = useState<SignupFormValues>({
+    firstName: "",
+    lastName: "",
     email: "",
     password: "",
     confirmPassword: "",
@@ -60,6 +67,8 @@ export default function SignupForm() {
     event.preventDefault();
 
     const nextErrors: SignupFormErrors = {
+      firstName: validateName(values.firstName, "First name") ?? undefined,
+      lastName: validateName(values.lastName, "Last name") ?? undefined,
       email: validateEmail(values.email) ?? undefined,
       password: validatePassword(values.password) ?? undefined,
       confirmPassword:
@@ -77,6 +86,28 @@ export default function SignupForm() {
 
   return (
     <form className={styles.form} onSubmit={handleSubmit} noValidate>
+      <Input
+        label="First Name"
+        name="firstName"
+        type="text"
+        autoComplete="given-name"
+        value={values.firstName}
+        onChange={handleChange}
+        error={errors.firstName}
+        required
+      />
+
+      <Input
+        label="Last Name"
+        name="lastName"
+        type="text"
+        autoComplete="family-name"
+        value={values.lastName}
+        onChange={handleChange}
+        error={errors.lastName}
+        required
+      />
+
       <Input
         label="Email"
         name="email"

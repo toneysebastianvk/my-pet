@@ -36,8 +36,14 @@ Keep in sync: update progress, tasks, and API notes when making changes.
 * Store reusable validation functions and regular expressions in the `src/utils/` directory.
 * Note: email/password validators already live in `src/utils/validation.ts` from Step 3; extend for confirm password, age group, and phone.
 * Implemented: `/signup` page (`src/app/signup/`) with client `SignupForm`; reusable `Select` (`src/components/Select/`); extended validators in `src/utils/validation.ts` (`validateConfirmPassword`, `AGE_GROUPS` / `validateAgeGroup`, `PHONE_REGEX` / `validatePhone`); Jest + RTL tests for validators, Select, and SignupForm.
+* Signup now captures required first and last names using `given-name` and `family-name` autocomplete metadata, with shared name validation and test coverage.
 
 ## Project Structure — Done
 
 * Moved the application source to the standard Next.js `src/` layout: `src/app/`, `src/components/`, and `src/utils/`.
 * Updated the `@/*` TypeScript import alias to resolve from `src/`.
+
+## Utility Organization — Done
+
+* Moved reusable email and phone regular expressions to `src/utils/regex.ts` and added dedicated unit tests.
+* Kept validation functions pure in `src/utils/validation.ts` and updated the Jest configuration and `@/*` mapping for the `src/` source layout.
