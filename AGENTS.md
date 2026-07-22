@@ -9,6 +9,8 @@ Tech stack:
 - Language: TypeScript
 - Styling: CSS Modules (.module.scss)
 
+- Next.js documentation: https://nextjs.org/docs (also consult `node_modules/next/dist/docs/` for this workspace's Next.js version)
+
 Backend:
 
 - REST API implemented with FastAPI in a separate repository. Coordinate with the backend team and follow the shared OpenAPI/contract when available.
@@ -26,7 +28,7 @@ Agent responsibilities (what the AI should do):
 - Rephrase and generate clear, actionable commit messages and PR descriptions.
 - Implement frontend components using TypeScript and CSS Modules; favor small, testable components.
 - Follow the API contract: add or update hooks/services that call the FastAPI backend.
-- Keep `PLAN.md` in sync: update progress, tasks, and API notes when making changes.
+- Keep `docs/PLAN.md` in sync: update progress, tasks, and API notes when making changes.
 - Add unit/integration tests where appropriate and run linters/formatters.
 - Respect accessibility and responsive design conventions for the UI.
 
