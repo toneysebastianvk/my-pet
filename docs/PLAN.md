@@ -1,15 +1,18 @@
 # PLAN
+Keep in sync: update progress, tasks, and API notes when making changes.
 
-## Step 1: Set Up the UI Template
+## Step 1: Set Up the UI Template — Done
 
 * Create the base UI template using the color palette and design guidelines defined in `AGENTS.md`.
+* Implemented: design tokens (`app/styles/variables.scss`), global styles (`app/globals.scss`), and a themed home page placeholder (`app/page.tsx`, `app/page.module.scss`). Added `sass` as a dev dependency to support `.module.scss`.
 
-## Step 2: Create the Application Layout
+## Step 2: Create the Application Layout — In Progress
 
 * Create a reusable `Header` and `Footer`.
 * Integrate both components into the application's main layout.
 * Keep all route pages blank for now.
 * Store reusable UI components under the `components/` directory.
+* Implemented: shared `Button` component (`components/Button/`) extracted for reuse across the app; `Header` (`components/Header/`) with brand + Login/Sign Up nav; `Footer` (`components/Footer/`) with copyright + placeholder legal links; both wired into `app/layout.tsx`. Home page placeholder from Step 1 kept as-is.
 
 ## Step 3: Create the Login Page
 
