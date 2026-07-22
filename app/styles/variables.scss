@@ -1,0 +1,42 @@
+// Design tokens derived from the palette defined in AGENTS.md.
+$color-primary: #ff9934;
+$color-accent: #f8f246;
+$color-dark: #8c5826;
+$color-background: #e1f1f2;
+$color-teal: #2cbbc3;
+
+$color-surface: #ffffff;
+$color-text: $color-dark;
+$color-text-muted: #6b5642;
+$color-border: rgba($color-dark, 0.15);
+
+$radius-sm: 8px;
+$radius-md: 16px;
+$radius-pill: 999px;
+
+$spacing-xs: 8px;
+$spacing-sm: 16px;
+$spacing-md: 24px;
+$spacing-lg: 48px;
+
+:root {
+  --color-primary: #{$color-primary};
+  --color-accent: #{$color-accent};
+  --color-dark: #{$color-dark};
+  --color-background: #{$color-background};
+  --color-teal: #{$color-teal};
+
+  --color-surface: #{$color-surface};
+  --color-text: #{$color-text};
+  --color-text-muted: #{$color-text-muted};
+  --color-border: #{$color-border};
+
+  --radius-sm: #{$radius-sm};
+  --radius-md: #{$radius-md};
+  --radius-pill: #{$radius-pill};
+
+  --spacing-xs: #{$spacing-xs};
+  --spacing-sm: #{$spacing-sm};
+  --spacing-md: #{$spacing-md};
+  --spacing-lg: #{$spacing-lg};
+}
