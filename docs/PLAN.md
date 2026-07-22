@@ -23,7 +23,7 @@ Keep in sync: update progress, tasks, and API notes when making changes.
 * Include appropriate client-side input validation.
 * Implemented: `/login` page (`app/login/`) with client `LoginForm`; reusable `Input` (`components/Input/`); shared validators in `utils/validation.ts`; Jest + RTL setup (`jest.config.ts`, `jest.setup.ts`) with component and validation tests.
 
-## Step 4: Create the Signup Page
+## Step 4: Create the Signup Page — Done
 
 * Build a signup page containing:
 
@@ -35,3 +35,4 @@ Keep in sync: update progress, tasks, and API notes when making changes.
 * Implement proper input validation for all fields.
 * Store reusable validation functions and regular expressions in the `utils/` directory.
 * Note: email/password validators already live in `utils/validation.ts` from Step 3; extend for confirm password, age group, and phone.
+* Implemented: `/signup` page (`app/signup/`) with client `SignupForm`; reusable `Select` (`components/Select/`); extended validators in `utils/validation.ts` (`validateConfirmPassword`, `AGE_GROUPS` / `validateAgeGroup`, `PHONE_REGEX` / `validatePhone`); Jest + RTL tests for validators, Select, and SignupForm.
