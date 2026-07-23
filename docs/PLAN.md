@@ -47,3 +47,7 @@ Keep in sync: update progress, tasks, and API notes when making changes.
 
 * Moved reusable email and phone regular expressions to `src/utils/regex.ts` and added dedicated unit tests.
 * Kept validation functions pure in `src/utils/validation.ts` and updated the Jest configuration and `@/*` mapping for the `src/` source layout.
+
+## Brand Asset Update — Done
+
+* Replaced `src/app/favicon.ico` with a multi-size pet-care favicon featuring a white paw, teal badge, and orange accent from the application palette.
